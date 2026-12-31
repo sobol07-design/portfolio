@@ -1,5 +1,7 @@
 import { ArrowUpRight, Mail, MessageCircle, Phone, Send } from "lucide-react";
+import { useLanguage } from "../i18n";
 export function Contacts() {
+  const en = useLanguage().language === "en";
   const links = [
     { href: "https://t.me/Serhii_Soboliev", label: "Telegram", Icon: Send },
     {
@@ -18,13 +20,12 @@ export function Contacts() {
     <footer id="contacts" className="contacts-section">
       <div className="contact-intro">
         <h2>
-          Є ідея
+          {en ? "Have an idea" : "Є ідея"}
           <br />
-          для <span>сайту?</span>
+          {en ? <>for a <span>website?</span></> : <>для <span>сайту?</span></>}
         </h2>
         <p>
-          Розкажіть, що потрібно вашому бізнесу. Обговоримо цілі, бюджет,
-          терміни й відповідний формат реалізації.
+          {en ? "Tell me what your business needs. Let's discuss your goals, budget, timeline, and the right approach for your project." : "Розкажіть, що потрібно вашому бізнесу. Обговоримо цілі, бюджет, терміни й відповідний формат реалізації."}
         </p>
       </div>
       <div className="contact-links">
@@ -44,9 +45,9 @@ export function Contacts() {
         ))}
       </div>
       <div className="footer-signature">
-        <span>Сергій Соболєв</span>
-        <span>UX/UI дизайн · Веброзробка</span>
-        <a href="#top">Нагору ↑</a>
+        <span>{en ? "Serhii Soboliev" : "Сергій Соболєв"}</span>
+        <span>{en ? "UX/UI design · Web development" : "UX/UI дизайн · Веброзробка"}</span>
+        <a href="#top">{en ? "Back to top ↑" : "Нагору ↑"}</a>
       </div>
     </footer>
   );

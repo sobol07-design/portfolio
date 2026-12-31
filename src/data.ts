@@ -97,6 +97,20 @@ export const projects = [
   },
 ];
 
+const englishProjects: Array<Pick<(typeof projects)[number], "title" | "shortTitle" | "audience" | "result" | "tech" | "description">> = [
+  { title: "Interactive café SPA", shortTitle: "Café", audience: "For cafés, restaurants, and local venues", result: "Introduces the menu and atmosphere and guides visitors toward placing an order.", tech: "Web app • Interactive menu • Responsive design", description: "A responsive menu, visual system, and clear navigation designed for a café." },
+  { title: "RGCC medical portal", shortTitle: "RGCC", audience: "For a medical company with a multi-page structure", result: "Helps patients find information and services quickly.", tech: "Medical portal • Multi-page website • SEO", description: "A clear content structure, service pages, and accessible presentation of medical information." },
+  { title: "Nataliya Bila Real Estate Agency", shortTitle: "Nataliya Bila", audience: "For a premium real estate agency in Vinnytsia", result: "Combines a property catalogue, expert content, and consultation booking.", tech: "Agency website • Property catalogue • Requests", description: "Property listings, service pages, reviews, and contact options brought together in one website." },
+  { title: "Attorney Tetiana Herasymyshyna", shortTitle: "Attorney", audience: "For a legal practice in Vinnytsia", result: "Explains legal services and makes it easier to request a consultation.", tech: "Attorney website • SEO • Contact form", description: "Services, experience, reviews, and answers to common questions presented in a clear website." },
+  { title: "Vlasna Nerukhomist property catalogue", shortTitle: "Real estate", audience: "For a real estate agency in Vinnytsia", result: "Helps visitors filter properties and contact the agency.", tech: "Property catalogue • Filters and requests • Local SEO", description: "Property listings, search filters, and agency contacts combined in a convenient catalogue." },
+  { title: "Oksana Malykhina's home bakery", shortTitle: "Bakery", audience: "For a custom cake and dessert business in Vinnytsia", result: "Introduces the desserts and helps customers send an order online.", tech: "Bakery website • Product catalogue • Online orders", description: "A catalogue of cakes, desserts, cheesecakes, and gift boxes designed to inspire orders." },
+  { title: "YOU VIN Real Estate — property in Vinnytsia", shortTitle: "YOU VIN", audience: "For property buyers and sellers in Vinnytsia and nearby areas", result: "Explains the services and helps visitors get in touch about buying or selling property.", tech: "Real estate website • Agent services • Responsive design", description: "The YOU VIN Real Estate website presents Yuliia's property search and transaction support services." },
+];
+
+export function getProjects(language: "uk" | "en") {
+  return language === "en" ? projects.map((project, index) => ({ ...project, ...englishProjects[index] })) : projects;
+}
+
 export const techStack = [
   "React",
   "Vite",

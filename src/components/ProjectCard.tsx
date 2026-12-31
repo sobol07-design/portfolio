@@ -1,7 +1,9 @@
 import { ArrowUpRight, MoveUpRight } from "lucide-react";
 import type { projects } from "../data";
+import { useLanguage } from "../i18n";
 type Project = (typeof projects)[number];
 export function ProjectCard({ project }: { project: Project }) {
+  const en = useLanguage().language === "en";
   return (
     <article className="project-card">
       <a
@@ -9,7 +11,7 @@ export function ProjectCard({ project }: { project: Project }) {
         href={project.link}
         target="_blank"
         rel="noreferrer"
-        aria-label={`Відкрити: ${project.title}`}
+        aria-label={`${en ? "Open" : "Відкрити"}: ${project.title}`}
       >
         <img
           src={project.image}
@@ -27,7 +29,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <p className="project-audience">{project.audience}</p>
         <p className="project-description">{project.description}</p>
         <details className="project-result">
-          <summary>Що дає бізнесу</summary>
+          <summary>{en ? "Business benefit" : "Що дає бізнесу"}</summary>
           <p>{project.result}</p>
         </details>
         <a
@@ -36,7 +38,7 @@ export function ProjectCard({ project }: { project: Project }) {
           target="_blank"
           rel="noreferrer"
         >
-          <span className="project-open-label">Відкрити сайт</span> <MoveUpRight size={22} strokeWidth={1.5} aria-hidden="true" />
+          <span className="project-open-label">{en ? "Visit website" : "Відкрити сайт"}</span> <MoveUpRight size={22} strokeWidth={1.5} aria-hidden="true" />
         </a>
       </div>
     </article>

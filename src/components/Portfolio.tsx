@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { projects } from "../data";
+import { getProjects } from "../data";
+import { useLanguage } from "../i18n";
 import { ProjectCard } from "./ProjectCard";
 import { ExpandedProjects } from "./ExpandedProjects";
 export function Portfolio() {
+  const { language } = useLanguage();
+  const en = language === "en";
+  const projects = getProjects(language);
   const carouselRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({
     index: 0,
@@ -52,19 +56,19 @@ export function Portfolio() {
     >
       <div className="section-heading">
         <h2 id="work-title">
-          Вебсайти для різних <span>бізнес-задач.</span>
+          {en ? <>Websites for different <span>business goals.</span></> : <>Вебсайти для різних <span>бізнес-задач.</span></>}
         </h2>
         <p>
-          {projects.length} проєктів. Різні сфери.
+          {en ? `${projects.length} projects. Different industries.` : `${projects.length} проєктів. Різні сфери.`}
           <br />
-          Продуманий шлях до звернення.
+          {en ? "A clear path to getting in touch." : "Продуманий шлях до звернення."}
         </p>
       </div>
       <ExpandedProjects />
       <div className="mobile-projects">
         <div className="carousel-toolbar">
           <span>
-            Портфоліо{" "}
+            {en ? "Portfolio" : "Портфоліо"}{" "}
             <span className="project-count">
               / {String(projects.length).padStart(2, "0")}
             </span>
@@ -73,7 +77,7 @@ export function Portfolio() {
             <button
               disabled={position.index === 0}
               onClick={() => scrollProjects(-1)}
-              aria-label="Попередні проєкти"
+              aria-label={en ? "Previous projects" : "Попередні проєкти"}
               aria-controls="portfolio-carousel"
             >
               <ArrowLeft size={20} />
@@ -81,7 +85,7 @@ export function Portfolio() {
             <button
               disabled={position.end}
               onClick={() => scrollProjects(1)}
-              aria-label="Наступні проєкти"
+              aria-label={en ? "Next projects" : "Наступні проєкти"}
               aria-controls="portfolio-carousel"
             >
               <ArrowRight size={20} />
@@ -93,7 +97,7 @@ export function Portfolio() {
           id="portfolio-carousel"
           className="portfolio-carousel"
           role="region"
-          aria-label="Проєкти в портфоліо"
+          aria-label={en ? "Portfolio projects" : "Проєкти в портфоліо"}
           tabIndex={0}
           onKeyDown={(event) => {
             if (event.target !== event.currentTarget) return;
@@ -110,7 +114,7 @@ export function Portfolio() {
           ))}
         </div>
         <div className="carousel-footer">
-          <span>Гортайте, щоб переглянути всі роботи</span>
+          <span>{en ? "Swipe to see all projects" : "Гортайте, щоб переглянути всі роботи"}</span>
           <div className="carousel-dots" aria-hidden="true">
             {projects.map((project, i) => (
               <i

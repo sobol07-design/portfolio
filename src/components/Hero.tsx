@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import portrait from "../assets/serhii-developer.webp";
+import { useLanguage } from "../i18n";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   motion,
@@ -9,14 +10,12 @@ import {
   useTransform,
   useMotionTemplate,
 } from "framer-motion";
-const titleWords = ["Створюю", "сайти", "для", "розвитку", "бізнесу."];
-let letterOffset = 0;
-const animatedTitle = titleWords.map((word) => {
-  const start = letterOffset;
-  letterOffset += word.length;
-  return { word, start };
-});
 export function Hero({ onContactClick }: { onContactClick: () => void }) {
+  const { language } = useLanguage();
+  const en = language === "en";
+  const titleWords = en ? ["I", "build", "websites", "for", "business", "growth."] : ["Створюю", "сайти", "для", "розвитку", "бізнесу."];
+  let letterOffset = 0;
+  const animatedTitle = titleWords.map((word) => { const start = letterOffset; letterOffset += word.length; return { word, start }; });
   const section = useRef<HTMLElement>(null);
   const [height, setHeight] = useState(800);
   const reduced = useReducedMotion();
@@ -69,10 +68,10 @@ export function Hero({ onContactClick }: { onContactClick: () => void }) {
         className="hero-copy"
         style={reduced ? undefined : { transform: copyTransform, opacity }}
       >
-        <p className="hero-role">UX/UI дизайнер і веброзробник</p>
-        <h1 id="hero-title" aria-label="Створюю сайти для розвитку бізнесу.">
+        <p className="hero-role">{en ? "UX/UI designer & web developer" : "UX/UI дизайнер і веброзробник"}</p>
+        <h1 id="hero-title" aria-label={titleWords.join(" ")}>
           {animatedTitle.map(({ word, start }, index) => (
-            <span className={`hero-title-word${word === "розвитку" ? " hero-title-word--accent" : ""}`} aria-hidden="true" key={word}>
+            <span className={`hero-title-word${word === "розвитку" || word === "growth." ? " hero-title-word--accent" : ""}`} aria-hidden="true" key={word}>
               {Array.from(word, (letter, i) => (
                 <span className="hero-title-letter" style={{ "--letter-index": start + i } as CSSProperties} key={i}>{letter}</span>
               ))}{index < animatedTitle.length - 1 ? "\u00a0" : null}
@@ -80,16 +79,14 @@ export function Hero({ onContactClick }: { onContactClick: () => void }) {
           ))}
         </h1>
         <p className="hero-description">
-          Я Сергій Соболєв. Проєктую та розробляю адаптивні вебсайти й цифрові
-          продукти — з продуманою структурою, виразним дизайном і зрозумілим
-          шляхом до звернення.
+          {en ? "I'm Serhii Soboliev. I design and build responsive websites and digital products with clear structure, distinctive design, and a straightforward path to getting in touch." : "Я Сергій Соболєв. Проєктую та розробляю адаптивні вебсайти й цифрові продукти — з продуманою структурою, виразним дизайном і зрозумілим шляхом до звернення."}
         </p>
         <div className="hero-actions">
           <button className="primary-action" onClick={onContactClick}>
-            Обговорити проєкт <ArrowUpRight size={20} />
+            {en ? "Discuss a project" : "Обговорити проєкт"} <ArrowUpRight size={20} />
           </button>
           <a className="text-action" href="#portfolio">
-            Переглянути роботи <ArrowDown size={18} />
+            {en ? "View my work" : "Переглянути роботи"} <ArrowDown size={18} />
           </a>
         </div>
       </motion.div>
@@ -125,18 +122,18 @@ export function Hero({ onContactClick }: { onContactClick: () => void }) {
           <div className="portrait-frame">
             <img
               src={portrait}
-              alt="Сергій Соболєв, UX/UI дизайнер та веброзробник"
+              alt={en ? "Serhii Soboliev, UX/UI designer and web developer" : "Сергій Соболєв, UX/UI дизайнер та веброзробник"}
               fetchPriority="high"
             />
           </div>
           <figcaption>
             <div>
-              <strong>Сергій Соболєв</strong>
-              <span>UX/UI та веброзробка</span>
+              <strong>{en ? "Serhii Soboliev" : "Сергій Соболєв"}</strong>
+              <span>{en ? "UX/UI & web development" : "UX/UI та веброзробка"}</span>
             </div>
             <p className="availability">
               <i />
-              Відкритий до проєктів
+              {en ? "Open to projects" : "Відкритий до проєктів"}
             </p>
           </figcaption>
         </motion.figure>

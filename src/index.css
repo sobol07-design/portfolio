@@ -131,6 +131,17 @@ footer {
 .nav-links button:hover {
   border-color: var(--accent);
 }
+.language-switch { display: flex; flex-shrink: 0; border: 1px solid var(--line); border-radius: 100px; padding: 3px; }
+.language-switch button { min-width: 38px; min-height: 36px; border: 0; border-radius: 100px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; }
+.language-switch button[aria-pressed="true"] { background: var(--accent); color: #10192e; }
+@media (max-width: 700px) {
+  .site-nav { gap: 8px; }
+  .language-switch button { min-width: 32px; min-height: 34px; }
+}
+@media (max-width: 380px) {
+  .wordmark { max-width: 110px; line-height: 1.15; }
+  .nav-links button { padding-inline: 9px; gap: 4px; }
+}
 .skip-link {
   position: fixed;
   top: 8px;

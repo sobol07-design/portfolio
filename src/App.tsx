@@ -4,6 +4,7 @@ import { Hero } from "./components/Hero";
 import { Portfolio } from "./components/Portfolio";
 import { TechStack } from "./components/TechStack";
 import { RevealSection } from "./components/RevealSection";
+import { LanguageProvider, useLanguage } from "./i18n";
 function scrollToContacts() {
   document.getElementById("contacts")?.scrollIntoView({
     behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -11,11 +12,12 @@ function scrollToContacts() {
       : "smooth",
   });
 }
-function App() {
+function Page() {
+  const { language } = useLanguage();
   return (
     <>
       <a className="skip-link" href="#portfolio">
-        Перейти до робіт
+        {language === "en" ? "Skip to portfolio" : "Перейти до робіт"}
       </a>
       <div className="ambient-light" aria-hidden="true">
         <div className="blue-light" />
@@ -41,5 +43,6 @@ function App() {
     </>
   );
 }
+function App() { return <LanguageProvider><Page /></LanguageProvider>; }
 export default App;
 

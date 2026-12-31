@@ -1,29 +1,33 @@
 import { useState } from "react";
 import { MoveUpRight } from "lucide-react";
-import { projects } from "../data";
+import { getProjects } from "../data";
+import { useLanguage } from "../i18n";
 
 export function ExpandedProjects() {
+  const { language } = useLanguage();
+  const en = language === "en";
+  const projects = getProjects(language);
   const [active, setActive] = useState(0);
   const project = projects[active];
 
   return (
     <div className="expanded-projects">
       <div className="expanded-toolbar">
-        <span>Портфоліо / {String(projects.length).padStart(2, "0")}</span>
+        <span>{en ? "Portfolio" : "Портфоліо"} / {String(projects.length).padStart(2, "0")}</span>
         <div className="expanded-toolbar-actions">
-          <span>Оберіть картку й відкрийте сайт</span>
+          <span>{en ? "Select a card and visit the website" : "Оберіть картку й відкрийте сайт"}</span>
           <a
             className="project-open-button"
             href={project.link}
             target="_blank"
             rel="noreferrer"
-            aria-label={`Відкрити сайт: ${project.title}`}
+            aria-label={`${en ? "Visit website" : "Відкрити сайт"}: ${project.title}`}
           >
-            <span className="project-open-label">Відкрити сайт</span> <MoveUpRight size={22} strokeWidth={1.5} aria-hidden="true" />
+            <span className="project-open-label">{en ? "Visit website" : "Відкрити сайт"}</span> <MoveUpRight size={22} strokeWidth={1.5} aria-hidden="true" />
           </a>
         </div>
       </div>
-      <div className="expanded-rail" role="group" aria-label="Виберіть проєкт">
+      <div className="expanded-rail" role="group" aria-label={en ? "Choose a project" : "Виберіть проєкт"}>
         {projects.map((item, index) => (
           <button
             key={item.title}
@@ -82,13 +86,13 @@ export function ExpandedProjects() {
             target="_blank"
             rel="noreferrer"
           >
-            <span className="project-open-label">Відкрити сайт</span> <MoveUpRight size={22} strokeWidth={1.5} aria-hidden="true" />
+            <span className="project-open-label">{en ? "Visit website" : "Відкрити сайт"}</span> <MoveUpRight size={22} strokeWidth={1.5} aria-hidden="true" />
           </a>
         </div>
         <div className="expanded-copy">
           <p>{project.description}</p>
           <p>
-            <strong>Що дає бізнесу</strong>
+            <strong>{en ? "Business benefit" : "Що дає бізнесу"}</strong>
             {project.result}
           </p>
         </div>
