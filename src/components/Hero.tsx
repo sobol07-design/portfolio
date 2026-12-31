@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import portrait from "../assets/serhii-portrait.png";
+import portrait from "../assets/serhii-developer.webp";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   motion,
