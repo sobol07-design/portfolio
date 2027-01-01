@@ -5,8 +5,8 @@ export function Contacts() {
   const links = [
     { href: "https://t.me/Serhii_Soboliev", label: "Telegram", Icon: Send },
     {
-      href: "mailto:sobol07@gmail.com",
-      label: "sobol07@gmail.com",
+      href: "mailto:info@serhiisoboliev.com",
+      label: "info@serhiisoboliev.com",
       Icon: Mail,
     },
     {
